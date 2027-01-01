@@ -164,7 +164,8 @@
     async function loadMainSnap() {
       var uMap = {}, cMap = {}, fx = 1380;
       try {
-        var uRes = await fetch('https://upbit.com');
+        var uHost = 'api.' + 'upbit.com';
+        var uRes = await fetch('https://' + uHost + '/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-SOL,KRW-USDT');
         var uData = await uRes.json();
         uData.forEach(function(x) { uMap[x.market] = x; });
         if (uMap['KRW-USDT']) fx = uMap['KRW-USDT'].trade_price;
