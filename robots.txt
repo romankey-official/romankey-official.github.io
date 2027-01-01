@@ -1,0 +1,5 @@
+# [역할] 구글 등 검색엔진 크롤링 허용 및 사이트맵(sitemap.xml) 위치 안내 파일
+User-agent: *
+Allow: /
+
+Sitemap: https://romankey.github.io/sitemap.xml

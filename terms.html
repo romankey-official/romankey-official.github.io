@@ -1,0 +1,112 @@
+<!-- === [010 / 020] START : [[ terms.html ]] | 스타일 CSS & 상단 네비게이션 === -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — ROMANKEY Studio</title>
+  <style>
+    :root{--bg:#f8fafd;--card:#fff;--sub:#f1f5f9;--bd:#e2e8f0;--tx:#0f172a;--tx2:#475569;--tx3:#64748b;--bl:#1a73e8;--bls:#e8f0fe;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;--mono:Consolas,"Malgun Gothic",monospace}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--tx);font-family:var(--font);font-variant-numeric:tabular-nums;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+    body[data-lang="en"] [data-ko],body[data-lang="ko"] [data-en]{display:none!important}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--bd)}
+    .nav-in{max-width:960px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--tx);font-weight:800;font-size:15px;letter-spacing:-.01em;background:var(--sub);border:1px solid var(--bd);padding:8px 16px;border-radius:99px}
+    .back:hover{background:var(--bls);color:var(--bl);border-color:#93c5fd}
+    .pill{display:inline-flex;background:var(--sub);border:1px solid var(--bd);padding:4px;border-radius:99px}
+    .lbtn{border:none;background:transparent;color:var(--tx2);font:700 13.5px var(--font);padding:6px 14px;border-radius:99px;cursor:pointer}
+    .lbtn.active{background:var(--bl);color:#fff}
+    .wrap{max-width:960px;margin:0 auto;padding:38px 24px 64px}
+    .box{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:40px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    .badge{display:inline-block;background:var(--bls);color:var(--bl);font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:5px 13px;border-radius:99px;margin-bottom:14px}
+    h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin-bottom:8px;color:#0f172a}
+    .meta{font-size:14px;font-weight:600;color:var(--tx3);padding-bottom:24px;border-bottom:1px solid var(--bd);margin-bottom:28px}
+    h2{font-size:19px;font-weight:800;letter-spacing:-.015em;color:var(--bl);margin:28px 0 10px}
+    p{color:var(--tx2);margin-bottom:14px;font-weight:500}
+    ul{padding-left:22px;color:var(--tx2);margin-bottom:14px}
+    li{margin-bottom:8px;font-weight:500}
+    .warn{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:18px 20px;font-size:14.5px;color:#78350f;margin-top:28px;line-height:1.65}
+    .foot{text-align:center;margin-top:38px;font-size:14px;color:var(--tx3);font-family:var(--mono)}
+    .flinks{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+    .flinks a{color:var(--tx2);text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body data-lang="en">
+  <header class="nav"><div class="nav-in">
+    <a class="back" href="index.html"><span data-en>← ROMANKEY Portal</span><span data-ko>← ROMANKEY 메인 포털</span></a>
+    <div class="pill">
+      <button type="button" class="lbtn active" data-l="en" onclick="setLang('en')">English</button>
+      <button type="button" class="lbtn" data-l="ko" onclick="setLang('ko')">한국어</button>
+    </div>
+  </div></header>
+<!-- === [010 / 020] END : [[ terms.html ]] | 스타일 CSS & 상단 네비게이션 === -->
+
+<!-- === [020 / END] START : [[ terms.html ]] | 이용약관 본문 · 푸터 · 한영 전환 스크립트 === -->
+  <main class="wrap">
+    <article class="box">
+      <div class="badge"><span data-en>TERMS OF SERVICE</span><span data-ko>서비스 이용약관</span></div>
+      <h1><span data-en>Terms of Service</span><span data-ko>ROMANKEY 서비스 이용약관</span></h1>
+      <div class="meta"><span data-en>Effective Date: January 1, 2027 · Developer: ROMANKEY Studio (romankey.official@gmail.com)</span><span data-ko>시행일: 2027년 1월 1일 · 운영 주체: ROMANKEY Studio (romankey.official@gmail.com)</span></div>
+
+      <h2><span data-en>Article 1. Purpose &amp; Scope</span><span data-ko>제1조 (목적 및 약관 외 준칙)</span></h2>
+      <p><span data-en>These Terms govern the use of mobile applications and web utilities (including CoinPill) provided by ROMANKEY Studio ("Operator"). Matters not specified herein follow relevant laws and individual app notices.</span><span data-ko>본 약관은 ROMANKEY Studio(이하 "운영자")가 제공하는 모바일 앱 및 웹 유틸리티(CoinPill 포함, 이하 "서비스")의 이용조건과 운영에 관한 기본 사항을 규정합니다. 본 약관에 명시되지 않은 사항은 관계 법령 및 개별 안내를 따릅니다.</span></p>
+
+      <h2><span data-en>Article 2. Service Hours &amp; Temporary Suspension</span><span data-ko>제2조 (서비스 이용 시간 및 일시 중단)</span></h2>
+      <ul>
+        <li><span data-en>Services are provided 24/7 year-round unless technical or operational issues arise.</span><span data-ko>서비스는 연중무휴 1일 24시간 제공을 원칙으로 합니다.</span></li>
+        <li><span data-en>Operator may temporarily suspend services without prior notice due to emergency maintenance, server/exchange API failures, telecom outages, traffic surges, or force majeure.</span><span data-ko>긴급 시스템 점검·고장, 거래소 API 장애, 기간통신사업자의 통신 중지, 트래픽 폭주, 천재지변 등 불가항력 사유 발생 시 사전 예고 없이 서비스가 일시 중단될 수 있습니다.</span></li>
+      </ul>
+
+      <h2><span data-en>Article 3. Restrictions on Use &amp; Intellectual Property</span><span data-ko>제3조 (이용 제한 및 지식재산권 귀속)</span></h2>
+      <ul>
+        <li><span data-en>Users shall not impersonate the Operator, infringe intellectual property rights, reverse-engineer software, or interfere with normal service operations.</span><span data-ko>이용자는 운영자 사칭, 지식재산권 침해, 소프트웨어 무단 복제·역설계, 비정상적 트래픽 유발 등 서비스 운영을 방해하는 행위를 해서는 안 됩니다.</span></li>
+        <li><span data-en>All code, UI designs, icons, and trademarks of ROMANKEY and CoinPill belong exclusively to ROMANKEY Studio.</span><span data-ko>ROMANKEY 및 CoinPill의 소스코드, UI 디자인, 아이콘, 상표 등 일체의 지식재산권은 운영자에게 독점 귀속됩니다.</span></li>
+      </ul>
+
+      <h2><span data-en>Article 4. Damages &amp; Limitation of Liability (Disclaimer)</span><span data-ko>제4조 (손해배상 및 면책 조항)</span></h2>
+      <ul>
+        <li><span data-en><strong>No Investment Advice:</strong> Market quotes and Kimchi Premium data fetched from public APIs (Binance, Bybit, Upbit) are for informational reference only. Users bear sole legal and financial responsibility for all trading decisions.</span><span data-ko><strong>투자 자문 금지 및 자기책임:</strong> 공개 API(Binance, Bybit, Upbit)로 수신되는 시세·김프 정보는 단순 참고용이며, 모든 투자 판단과 그에 따른 민·형사상 법적·재산적 책임은 1차적으로 이용자 본인에게 있습니다.</span></li>
+        <li><span data-en><strong>Data &amp; Alert Latency:</strong> Operator is exempt from liability for delays or discrepancies caused by exchange servers, network conditions, or mobile OS battery-saving policies.</span><span data-ko><strong>시세 오차 및 알람 지연 면책:</strong> 거래소 서버 상태, 통신 장애, 스마트폰 제조사의 절전·배터리 최적화 정책으로 인한 시세 오차 및 백그라운드 알람 지연에 대해 운영자는 책임을 지지 않습니다.</span></li>
+        <li><span data-en><strong>Force Majeure:</strong> Operator is not liable for damages arising from expected profit loss, user negligence, third-party cyberattacks, or natural disasters.</span><span data-ko><strong>기타 면책:</strong> 이용자가 기대하는 수익 미달, 이용자 귀책 사유, 제3자의 공격·바이러스 유포, 천재지변 등 불가항력적 사유로 발생한 손해에 대해 운영자는 배상 책임을 지지 않습니다.</span></li>
+      </ul>
+
+      <h2><span data-en>Article 5. Addendum &amp; Contact</span><span data-ko>부칙 및 문의처</span></h2>
+      <p><span data-en><strong>Addendum:</strong> These Terms take effect on January 1, 2027. Inquiries: <a href="mailto:romankey.official@gmail.com" style="color:var(--bl)">romankey.official@gmail.com</a></span><span data-ko><strong>부칙:</strong> 이 약관은 2027년 1월 1일부터 시행합니다. 문의처: <a href="mailto:romankey.official@gmail.com" style="color:var(--bl)">romankey.official@gmail.com</a></span></p>
+
+      <div class="warn">
+        <span data-en><strong>Notice:</strong> By accessing or using ROMANKEY Studio websites and applications, you agree to these Terms of Service.</span>
+        <span data-ko><strong>안내:</strong> ROMANKEY Studio 웹사이트 및 애플리케이션을 이용하시는 경우 본 이용약관에 동의한 것으로 간주됩니다.</span>
+      </div>
+    </article>
+
+    <footer class="foot">
+      <div style="font-weight:800;color:var(--tx);margin-bottom:6px">ROMANKEY Studio · <a href="mailto:romankey.official@gmail.com" style="color:var(--bl);text-decoration:none">romankey.official@gmail.com</a></div>
+      <div class="flinks">
+        <a href="index.html"><span data-en>Home Portal</span><span data-ko>메인 포털</span></a>
+        <span>|</span>
+        <a href="terms.html" style="color:var(--tx)"><span data-en>Terms of Service</span><span data-ko>이용약관</span></a>
+        <span>|</span>
+        <a href="privacy.html"><span data-en>Privacy Policy</span><span data-ko>개인정보처리방침</span></a>
+      </div>
+      <div>Copyright © 2027 ROMANKEY Studio. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(l) {
+      document.body.setAttribute('data-lang', l);
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lbtn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-l') === l);
+      });
+      try { localStorage.setItem('rk_lang', l); } catch (e) {}
+    }
+    try {
+      var sv = localStorage.getItem('rk_lang');
+      if (sv === 'ko' || sv === 'en') setLang(sv);
+    } catch (e) {}
+  </script>
+</body>
+</html>
+<!-- === [020 / END] END : [[ terms.html ]] | 이용약관 본문 · 푸터 · 한영 전환 스크립트 === -->

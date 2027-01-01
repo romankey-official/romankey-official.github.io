@@ -1,0 +1,225 @@
+<!-- === [010 / 030] START : [[ coinpill.html ]] | 스타일 CSS & 상단 포털 복귀 바 === -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinPill — Stealth Market HUD &amp; Crypto Calculators | ROMANKEY</title>
+  <meta name="description" content="CoinPill real-time Binance & Upbit ticker, Kimchi Premium tracker, DCA average price calculator, and Entry/TP/SL position simulator." />
+  <style>
+    :root{--bg:#f8fafd;--card:#fff;--sub:#f1f5f9;--bd:#e2e8f0;--tx:#0f172a;--tx2:#475569;--tx3:#64748b;--bl:#1a73e8;--blh:#1557b0;--bls:#e8f0fe;--gr:#137333;--grs:#e6f4ea;--rd:#c5221f;--rds:#fce8e6;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;--mono:Consolas,"Malgun Gothic",monospace}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--tx);font-family:var(--font);font-variant-numeric:tabular-nums;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    body[data-lang="en"] [data-ko],body[data-lang="ko"] [data-en]{display:none!important}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--bd)}
+    .nav-in{max-width:1280px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .nav-l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--tx);font-weight:800;font-size:14.5px;letter-spacing:-.01em;background:var(--sub);border:1px solid var(--bd);padding:8px 16px;border-radius:99px}
+    .back:hover{background:var(--bls);color:var(--bl);border-color:#93c5fd}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--tx)}
+    .logo{width:36px;height:36px;border-radius:10px;background:var(--bl);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+    .tag{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--gr);background:var(--grs);padding:4px 11px;border-radius:99px}
+    .pill{display:inline-flex;background:var(--sub);border:1px solid var(--bd);padding:4px;border-radius:99px}
+    .lbtn{border:none;background:transparent;color:var(--tx2);font:700 13.5px var(--font);padding:6px 14px;border-radius:99px;cursor:pointer}
+    .lbtn.active{background:var(--bl);color:#fff}
+    .wrap{max-width:1280px;margin:0 auto;padding:30px 24px 60px}
+    .hero{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:28px 32px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    .hero h1{font-size:28px;font-weight:800;letter-spacing:-.025em;margin-bottom:6px;color:#0f172a}
+    .hero p{color:var(--tx2);font-size:15.5px;max-width:740px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:24px}
+    .card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:28px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    .chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .ctitle{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#0f172a}
+    .badge{font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--bl);background:var(--bls);padding:5px 12px;border-radius:99px}
+    table{width:100%;border-collapse:collapse}
+    th{text-align:left;font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--tx3);padding:0 8px 12px;border-bottom:1px solid var(--bd)}
+    th.r,td.r{text-align:right}
+    td{padding:14px 8px;border-bottom:1px solid #f1f5f9;font-size:16px;font-weight:800}
+    td.r{font-family:var(--mono)}
+    tr:last-child td{border-bottom:none}
+    .up{color:var(--gr)}.dn{color:var(--rd)}
+    .kp{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--bls);color:var(--bl);font-size:14.5px;font-weight:800}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .fg label{display:block;font-size:13.5px;font-weight:700;color:var(--tx2);margin-bottom:6px}
+    .fg input,.fg select{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;font:700 15.5px var(--mono);background:var(--bg);color:var(--tx)}
+    .fg input:focus{outline:none;border-color:var(--bl);background:#fff}
+    .res{background:var(--sub);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-top:16px}
+    .rrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;font-weight:700;color:var(--tx2)}
+    .rrow strong{font-family:var(--mono);font-size:18px;font-weight:800;color:var(--bl)}
+    .foot{text-align:center;margin-top:40px;font-size:14px;color:var(--tx3);font-family:var(--mono)}
+    .flinks{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+    .flinks a{color:var(--tx2);text-decoration:none;font-weight:700}
+    @media(max-width:900px){.grid2,.frow{grid-template-columns:1fr}}
+  </style>
+</head>
+<body data-lang="en">
+  <header class="nav"><div class="nav-in">
+    <div class="nav-l">
+      <a class="back" href="index.html"><span data-en>← ROMANKEY Portal</span><span data-ko>← ROMANKEY 메인 포털</span></a>
+      <div class="brand"><span class="logo">💊</span><span>CoinPill</span><span class="tag">WEB UTILITY</span></div>
+    </div>
+    <div class="pill">
+      <button type="button" class="lbtn active" data-l="en" onclick="setLang('en')">English</button>
+      <button type="button" class="lbtn" data-l="ko" onclick="setLang('ko')">한국어</button>
+    </div>
+  </div></header>
+<!-- === [010 / 030] END : [[ coinpill.html ]] | 스타일 CSS & 상단 포털 복귀 바 === -->
+
+<!-- === [020 / 030] START : [[ coinpill.html ]] | 실시간 시세·김프 및 계산기 UI === -->
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1><span data-en>CoinPill Live Market &amp; Position Utility</span><span data-ko>CoinPill 실시간 시세 &amp; 포지션 유틸리티</span></h1>
+        <p><span data-en>Real-time Binance &amp; Upbit spot feeds, Kimchi Premium monitor, DCA average price calculator, and Entry / TP / SL risk-reward simulator.</span><span data-ko>바이낸스·업비트 실시간 시세, 김치 프리미엄 추적, 평단가 계산기, 진입·목표·손절 손익비 시뮬레이터를 제공합니다.</span></p>
+      </div>
+      <div class="badge" id="cp-fx">USD/KRW --</div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="chead">
+          <span class="ctitle"><span data-en>📊 Live Spot &amp; Kimchi Premium</span><span data-ko>📊 실시간 시세 &amp; 김치 프리미엄</span></span>
+          <span class="badge">10s LIVE</span>
+        </div>
+        <table>
+          <thead><tr><th>COIN</th><th class="r">BINANCE (USDT)</th><th class="r">UPBIT (KRW)</th><th class="r">24H</th><th class="r">KIMP</th></tr></thead>
+          <tbody>
+            <tr><td>BTC</td><td class="r" id="cp-btc-u">--</td><td class="r" id="cp-btc-k">--</td><td class="r" id="cp-btc-c">--</td><td class="r"><span class="kp" id="cp-btc-p">--</span></td></tr>
+            <tr><td>ETH</td><td class="r" id="cp-eth-u">--</td><td class="r" id="cp-eth-k">--</td><td class="r" id="cp-eth-c">--</td><td class="r"><span class="kp" id="cp-eth-p">--</span></td></tr>
+            <tr><td>SOL</td><td class="r" id="cp-sol-u">--</td><td class="r" id="cp-sol-k">--</td><td class="r" id="cp-sol-c">--</td><td class="r"><span class="kp" id="cp-sol-p">--</span></td></tr>
+            <tr><td>XRP</td><td class="r" id="cp-xrp-u">--</td><td class="r" id="cp-xrp-k">--</td><td class="r" id="cp-xrp-c">--</td><td class="r"><span class="kp" id="cp-xrp-p">--</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="chead">
+          <span class="ctitle"><span data-en>🧮 DCA Average Price Calculator</span><span data-ko>🧮 평단가 계산기</span></span>
+          <span class="badge">INSTANT</span>
+        </div>
+        <div class="frow">
+          <div class="fg"><label><span data-en>Current Avg Price</span><span data-ko>현재 평단가</span></label><input type="number" id="d-p1" value="95000" oninput="calcDCA()" /></div>
+          <div class="fg"><label><span data-en>Current Quantity</span><span data-ko>현재 보유 수량</span></label><input type="number" id="d-q1" value="0.5" step="any" oninput="calcDCA()" /></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label><span data-en>Additional Buy Price</span><span data-ko>추가 매수가</span></label><input type="number" id="d-p2" value="88000" oninput="calcDCA()" /></div>
+          <div class="fg"><label><span data-en>Additional Quantity</span><span data-ko>추가 매수 수량</span></label><input type="number" id="d-q2" value="0.5" step="any" oninput="calcDCA()" /></div>
+        </div>
+        <div class="res">
+          <div class="rrow"><span><span data-en>New Average Price</span><span data-ko>최종 평균 단가</span></span><strong id="d-avg">--</strong></div>
+          <div class="rrow"><span><span data-en>Total Quantity</span><span data-ko>총 보유 수량</span></span><strong id="d-totq">--</strong></div>
+          <div class="rrow"><span><span data-en>Total Investment</span><span data-ko>총 매수 금액</span></span><strong id="d-tota">--</strong></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="chead">
+        <span class="ctitle"><span data-en>🎯 Position Gauge (Entry · TP · SL Simulator)</span><span data-ko>🎯 포지션 게이지 (진입가 · 목표가 · 손절가 계산)</span></span>
+        <span class="badge">RISK / REWARD</span>
+      </div>
+      <div class="frow" style="grid-template-columns:repeat(4,1fr)">
+        <div class="fg"><label><span data-en>Side</span><span data-ko>포지션 방향</span></label><select id="p-side" onchange="calcPos()"><option value="LONG">LONG (매수)</option><option value="SHORT">SHORT (매도)</option></select></div>
+        <div class="fg"><label><span data-en>Entry Price</span><span data-ko>진입가 (Entry)</span></label><input type="number" id="p-en" value="95000" oninput="calcPos()" /></div>
+        <div class="fg"><label><span data-en>Target Price (TP)</span><span data-ko>목표가 (TP)</span></label><input type="number" id="p-tp" value="102000" oninput="calcPos()" /></div>
+        <div class="fg"><label><span data-en>Stop Loss (SL)</span><span data-ko>손절가 (SL)</span></label><input type="number" id="p-sl" value="92000" oninput="calcPos()" /></div>
+      </div>
+      <div class="res" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        <div class="rrow"><span><span data-en>Target Profit</span><span data-ko>목표 수익률</span></span><strong class="up" id="p-tpr">--</strong></div>
+        <div class="rrow"><span><span data-en>Stop Risk</span><span data-ko>손절 손실률</span></span><strong class="dn" id="p-slr">--</strong></div>
+        <div class="rrow"><span><span data-en>R:R Ratio</span><span data-ko>손익비 (R:R)</span></span><strong id="p-rr">--</strong></div>
+      </div>
+    </section>
+<!-- === [020 / 030] END : [[ coinpill.html ]] | 실시간 시세·김프 및 계산기 UI === -->
+
+<!-- === [030 / END] START : [[ coinpill.html ]] | 하단 푸터 & 시세·계산기 스크립트 === -->
+    <footer class="foot">
+      <div style="font-weight:800;color:var(--tx);margin-bottom:6px">ROMANKEY Studio · <a href="mailto:romankey.official@gmail.com" style="color:var(--bl);text-decoration:none">romankey.official@gmail.com</a></div>
+      <div class="flinks">
+        <a href="index.html"><span data-en>Home Portal</span><span data-ko>메인 포털</span></a>
+        <span>|</span>
+        <a href="terms.html"><span data-en>Terms of Service</span><span data-ko>이용약관</span></a>
+        <span>|</span>
+        <a href="privacy.html"><span data-en>Privacy Policy</span><span data-ko>개인정보처리방침</span></a>
+      </div>
+      <div>Copyright © 2027 ROMANKEY Studio. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(l) {
+      document.body.setAttribute('data-lang', l);
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lbtn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-l') === l);
+      });
+      try { localStorage.setItem('rk_lang', l); } catch (e) {}
+    }
+    try {
+      var sv = localStorage.getItem('rk_lang');
+      if (sv === 'ko' || sv === 'en') setLang(sv);
+    } catch (e) {}
+
+    function calcDCA() {
+      var p1 = parseFloat(document.getElementById('d-p1').value) || 0;
+      var q1 = parseFloat(document.getElementById('d-q1').value) || 0;
+      var p2 = parseFloat(document.getElementById('d-p2').value) || 0;
+      var q2 = parseFloat(document.getElementById('d-q2').value) || 0;
+      var totQ = q1 + q2, totA = (p1 * q1) + (p2 * q2);
+      var avg = totQ > 0 ? (totA / totQ) : 0;
+      document.getElementById('d-avg').textContent = avg.toLocaleString('en-US', { maximumFractionDigits: 4 });
+      document.getElementById('d-totq').textContent = totQ.toLocaleString('en-US', { maximumFractionDigits: 4 });
+      document.getElementById('d-tota').textContent = totA.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function calcPos() {
+      var side = document.getElementById('p-side').value;
+      var en = parseFloat(document.getElementById('p-en').value) || 0;
+      var tp = parseFloat(document.getElementById('p-tp').value) || 0;
+      var sl = parseFloat(document.getElementById('p-sl').value) || 0;
+      if (en <= 0) return;
+      var tpPct = side === 'LONG' ? ((tp - en) / en * 100) : ((en - tp) / en * 100);
+      var slPct = side === 'LONG' ? ((sl - en) / en * 100) : ((en - sl) / en * 100);
+      var rr = Math.abs(slPct) > 0 ? (tpPct / Math.abs(slPct)) : 0;
+      document.getElementById('p-tpr').textContent = (tpPct >= 0 ? '+' : '') + tpPct.toFixed(2) + '%';
+      document.getElementById('p-slr').textContent = (slPct >= 0 ? '+' : '') + slPct.toFixed(2) + '%';
+      document.getElementById('p-rr').textContent = '1 : ' + rr.toFixed(2);
+    }
+    calcDCA();
+    calcPos();
+
+    async function loadCpMarket() {
+      try {
+        var bHost = 'api.' + 'binance.com';
+        var uHost = 'api.' + 'upbit.com';
+        var bUrl = 'https://' + bHost + '/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22,%22XRPUSDT%22%5D';
+        var uUrl = 'https://' + uHost + '/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-SOL,KRW-XRP,KRW-USDT';
+        var res = await Promise.all([fetch(bUrl), fetch(uUrl)]);
+        var bData = await res[0].json(), uData = await res[1].json();
+        var bMap = {}, uMap = {};
+        bData.forEach(function(x) { bMap[x.symbol] = x; });
+        uData.forEach(function(x) { uMap[x.market] = x.trade_price; });
+        var fx = uMap['KRW-USDT'] || 1380;
+        document.getElementById('cp-fx').textContent = 'USD/KRW ' + fx.toFixed(1);
+
+        [['BTC', 'btc', 2], ['ETH', 'eth', 2], ['SOL', 'sol', 2], ['XRP', 'xrp', 4]].forEach(function(item) {
+          var sym = item[0], id = item[1], dec = item[2];
+          var g = parseFloat(bMap[sym + 'USDT'].lastPrice);
+          var chg = parseFloat(bMap[sym + 'USDT'].priceChangePercent);
+          var krw = uMap['KRW-' + sym];
+          var kimp = ((krw / (g * fx)) - 1) * 100;
+          document.getElementById('cp-' + id + '-u').textContent = '\u0024' + g.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+          document.getElementById('cp-' + id + '-k').textContent = '\u20a9' + krw.toLocaleString('ko-KR');
+          var cEl = document.getElementById('cp-' + id + '-c');
+          cEl.textContent = (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%';
+          cEl.className = 'r ' + (chg >= 0 ? 'up' : 'dn');
+          document.getElementById('cp-' + id + '-p').textContent = (kimp >= 0 ? '+' : '') + kimp.toFixed(2) + '%';
+        });
+      } catch (e) {}
+    }
+    loadCpMarket();
+    setInterval(loadCpMarket, 10000);
+  </script>
+</body>
+</html>
+<!-- === [030 / END] END : [[ coinpill.html ]] | 하단 푸터 & 시세·계산기 스크립트 === -->

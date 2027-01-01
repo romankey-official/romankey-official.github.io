@@ -1,0 +1,2 @@
+# [역할] Google AdMob 수익화 승인을 위해 앱(CoinPill)과 웹사이트의 소유자가 동일함을 인증하는 파일
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

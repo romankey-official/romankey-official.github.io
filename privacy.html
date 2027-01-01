@@ -1,0 +1,111 @@
+<!-- === [010 / 020] START : [[ privacy.html ]] | 스타일 CSS & 상단 네비게이션 === -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ROMANKEY Studio</title>
+  <style>
+    :root{--bg:#f8fafd;--card:#fff;--sub:#f1f5f9;--bd:#e2e8f0;--tx:#0f172a;--tx2:#475569;--tx3:#64748b;--bl:#1a73e8;--bls:#e8f0fe;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;--mono:Consolas,"Malgun Gothic",monospace}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--tx);font-family:var(--font);font-variant-numeric:tabular-nums;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+    body[data-lang="en"] [data-ko],body[data-lang="ko"] [data-en]{display:none!important}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--bd)}
+    .nav-in{max-width:960px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--tx);font-weight:800;font-size:15px;letter-spacing:-.01em;background:var(--sub);border:1px solid var(--bd);padding:8px 16px;border-radius:99px}
+    .back:hover{background:var(--bls);color:var(--bl);border-color:#93c5fd}
+    .pill{display:inline-flex;background:var(--sub);border:1px solid var(--bd);padding:4px;border-radius:99px}
+    .lbtn{border:none;background:transparent;color:var(--tx2);font:700 13.5px var(--font);padding:6px 14px;border-radius:99px;cursor:pointer}
+    .lbtn.active{background:var(--bl);color:#fff}
+    .wrap{max-width:960px;margin:0 auto;padding:38px 24px 64px}
+    .box{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:40px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    .badge{display:inline-block;background:var(--bls);color:var(--bl);font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:5px 13px;border-radius:99px;margin-bottom:14px}
+    h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin-bottom:8px;color:#0f172a}
+    .meta{font-size:14px;font-weight:600;color:var(--tx3);padding-bottom:24px;border-bottom:1px solid var(--bd);margin-bottom:28px}
+    h2{font-size:19px;font-weight:800;letter-spacing:-.015em;color:var(--bl);margin:28px 0 10px}
+    p{color:var(--tx2);margin-bottom:14px;font-weight:500}
+    ul{padding-left:22px;color:var(--tx2);margin-bottom:14px}
+    li{margin-bottom:8px;font-weight:500}
+    .warn{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:18px 20px;font-size:14.5px;color:#78350f;margin-top:28px;line-height:1.65}
+    .foot{text-align:center;margin-top:38px;font-size:14px;color:var(--tx3);font-family:var(--mono)}
+    .flinks{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+    .flinks a{color:var(--tx2);text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body data-lang="en">
+  <header class="nav"><div class="nav-in">
+    <a class="back" href="index.html"><span data-en>← ROMANKEY Portal</span><span data-ko>← ROMANKEY 메인 포털</span></a>
+    <div class="pill">
+      <button type="button" class="lbtn active" data-l="en" onclick="setLang('en')">English</button>
+      <button type="button" class="lbtn" data-l="ko" onclick="setLang('ko')">한국어</button>
+    </div>
+  </div></header>
+<!-- === [010 / 020] END : [[ privacy.html ]] | 스타일 CSS & 상단 네비게이션 === -->
+
+<!-- === [020 / END] START : [[ privacy.html ]] | 개인정보처리방침 본문 · 구제기관 · 푸터 === -->
+  <main class="wrap">
+    <article class="box">
+      <div class="badge"><span data-en>PRIVACY POLICY</span><span data-ko>개인정보처리방침</span></div>
+      <h1><span data-en>Privacy Policy</span><span data-ko>ROMANKEY 개인정보처리방침</span></h1>
+      <div class="meta"><span data-en>Effective Date: January 1, 2027 · Privacy Officer: ROMANKEY Studio (romankey.official@gmail.com)</span><span data-ko>시행일: 2027년 1월 1일 · 개인정보 보호책임자: ROMANKEY Studio (romankey.official@gmail.com)</span></div>
+
+      <h2><span data-en>Article 1. Zero Personal Data Collection</span><span data-ko>제1조 (개인정보의 처리 목적 및 무수집 원칙)</span></h2>
+      <p><span data-en>ROMANKEY Studio ("Operator") operates mobile applications (including CoinPill) and web utilities without user registration. We do not collect, store, transmit, or sell any personally identifiable information (PII) on external servers.</span><span data-ko>ROMANKEY Studio(이하 "운영자")는 별도의 회원가입 없이 이용 가능한 모바일 앱(CoinPill 포함) 및 웹 유틸리티를 제공하며, 이름·전화번호·계좌 등 개인을 식별할 수 있는 어떠한 개인정보도 외부 서버에 수집·저장·전송하지 않습니다.</span></p>
+
+      <h2><span data-en>Article 2. Local Storage &amp; User Control</span><span data-ko>제2조 (기기 내 로컬 저장소 및 이용자 권리)</span></h2>
+      <ul>
+        <li><span data-en>App settings (language, watchlist coins, calculator inputs) are stored strictly on your device via localStorage and can be deleted anytime by clearing app/browser data.</span><span data-ko>언어 설정, 관심 종목, 계산기 입력값 등은 이용자 본인의 기기 내부(localStorage)에만 저장되며, 브라우저 또는 앱 데이터 삭제를 통해 언제든지 직접 파기할 수 있습니다.</span></li>
+        <li><span data-en>We do not knowingly collect data from children under 14 years of age.</span><span data-ko>당사는 만 14세 미만 아동의 개인정보를 수집하거나 처리하지 않습니다.</span></li>
+      </ul>
+
+      <h2><span data-en>Article 3. Third-Party APIs &amp; Google AdMob</span><span data-ko>제3조 (외부 시세 API 및 광고 서비스 안내)</span></h2>
+      <ul>
+        <li><span data-en><strong>Public Market APIs:</strong> Read-only price feeds (Binance, Bybit, Upbit, Open-Meteo) are queried directly from your device over encrypted HTTPS.</span><span data-ko><strong>공개 시세 API:</strong> Binance, Bybit, Upbit, Open-Meteo 등 공개 API를 암호화된 HTTPS 통신으로 기기에서 직접 조회합니다.</span></li>
+        <li><span data-en><strong>Google AdMob / Google Play:</strong> Android builds may use Google AdMob, which processes anonymous Advertising IDs (AAID) per Google's Privacy Policy. Users may reset or opt out of personalized ads in device settings.</span><span data-ko><strong>Google AdMob / Google Play 서비스:</strong> 안드로이드 앱에는 광고 제공을 위해 Google AdMob이 탑재될 수 있으며, 기기 설정에서 언제든지 광고 ID 재설정 및 맞춤형 광고 거부가 가능합니다.</span></li>
+      </ul>
+
+      <h2><span data-en>Article 4. Privacy Officer &amp; Remedy for Infringement</span><span data-ko>제4조 (개인정보 보호책임자 및 권익침해 구제 방법)</span></h2>
+      <p><span data-en><strong>Privacy Officer:</strong> ROMANKEY Studio · Email: <a href="mailto:romankey.official@gmail.com" style="color:var(--bl)">romankey.official@gmail.com</a></span><span data-ko><strong>개인정보 보호책임자:</strong> ROMANKEY Studio · 이메일: <a href="mailto:romankey.official@gmail.com" style="color:var(--bl)">romankey.official@gmail.com</a></span></p>
+      <ul>
+        <li><span data-en>Personal Information Infringement Report Center (KISA): privacy.kisa.or.kr / Tel: 118</span><span data-ko>개인정보 침해신고센터 (한국인터넷진흥원): privacy.kisa.or.kr / (국번없이) 118</span></li>
+        <li><span data-en>Personal Information Dispute Mediation Committee: www.kopico.go.kr / Tel: 1833-6972</span><span data-ko>개인정보 분쟁조정위원회: www.kopico.go.kr / (국번없이) 1833-6972</span></li>
+        <li><span data-en>Supreme Prosecutors' Office Cyber Investigation (1301) / National Police Agency (182)</span><span data-ko>대검찰청 사이버수사과: 1301 / 경찰청 사이버수사국: 182</span></li>
+      </ul>
+
+      <h2><span data-en>Article 5. Effective Date &amp; Legal Disclaimer</span><span data-ko>제5조 (시행일 및 투자 면책 고지)</span></h2>
+      <div class="warn">
+        <span data-en><strong>Addendum &amp; Disclaimer (Effective Jan 1, 2027):</strong> All market quotes and calculators are for informational reference only. ROMANKEY provides no financial advice, and users assume sole legal and financial responsibility for all decisions.</span>
+        <span data-ko><strong>부칙 및 면책 고지 (2027년 1월 1일 시행):</strong> 모든 시세 및 계산기 결과는 단순 참고용 정보이며, 당사는 어떠한 투자 자문도 제공하지 않습니다. 모든 투자 판단과 그에 따른 법적·재산적 책임은 전적으로 사용자 본인에게 있습니다.</span>
+      </div>
+    </article>
+
+    <footer class="foot">
+      <div style="font-weight:800;color:var(--tx);margin-bottom:6px">ROMANKEY Studio · <a href="mailto:romankey.official@gmail.com" style="color:var(--bl);text-decoration:none">romankey.official@gmail.com</a></div>
+      <div class="flinks">
+        <a href="index.html"><span data-en>Home Portal</span><span data-ko>메인 포털</span></a>
+        <span>|</span>
+        <a href="terms.html"><span data-en>Terms of Service</span><span data-ko>이용약관</span></a>
+        <span>|</span>
+        <a href="privacy.html" style="color:var(--tx)"><span data-en>Privacy Policy</span><span data-ko>개인정보처리방침</span></a>
+      </div>
+      <div>Copyright © 2027 ROMANKEY Studio. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(l) {
+      document.body.setAttribute('data-lang', l);
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lbtn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-l') === l);
+      });
+      try { localStorage.setItem('rk_lang', l); } catch (e) {}
+    }
+    try {
+      var sv = localStorage.getItem('rk_lang');
+      if (sv === 'ko' || sv === 'en') setLang(sv);
+    } catch (e) {}
+  </script>
+</body>
+</html>
+<!-- === [020 / END] END : [[ privacy.html ]] | 개인정보처리방침 본문 · 구제기관 · 푸터 === -->
