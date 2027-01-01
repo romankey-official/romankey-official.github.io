@@ -66,9 +66,9 @@
 <!-- === [020 / 030] START : [[ index.html ]] | 히어로 & UTC 카운트다운 · 스냅샷 === -->
   <main class="wrap">
     <section class="hero">
-      <div class="hero-tag"><span data-en>Independent Mobile App &amp; Data Utility Studio</span><span data-ko>독립 모바일 앱 &amp; 실시간 데이터 유틸리티 스튜디오</span></div>
-      <h1><span data-en>Lightweight Utility Apps.<br />Zero Bloat. Real-Time Precision.</span><span data-ko>가볍고 군더더기 없는 유틸리티.<br />실시간 정밀 데이터 HUD.</span></h1>
-      <p><span data-en>ROMANKEY designs fast, privacy-first Android and web applications built for daily clarity—starting with CoinPill, our real-time crypto ticker, Kimchi Premium tracker, and position calculator.</span><span data-ko>ROMANKEY는 개인정보를 수집하지 않는 빠르고 정밀한 안드로이드 및 웹 유틸리티를 만듭니다. 실시간 시세·김프·포지션 계산기 CoinPill로 시작하세요.</span></p>
+      <div class="hero-tag"><span data-en>Independent Mobile App &amp; Daily Utility Studio</span><span data-ko>독립 모바일 앱 &amp; 생활 유틸리티 스튜디오</span></div>
+      <h1><span data-en>Daily Utilities. Stealth Precision.<br />Real-Time Crypto HUD.</span><span data-ko>일상 속 생활 유틸리티와<br />원터치 스텔스 실시간 코인 시세.</span></h1>
+      <p><span data-en>ROMANKEY designs fast, privacy-first Android and web applications—starting with CoinPill, combining local weather, battery remaining time, and wide-range Bluetooth detection with a one-touch stealth crypto ticker.</span><span data-ko>ROMANKEY는 개인정보를 수집하지 않는 프라이버시 보호형 앱을 만듭니다. 현지 날씨·배터리 잔량시간·광범위 블루투스 감지와 원터치 스텔스 실시간 시세를 지원하는 CoinPill을 만나보세요.</span></p>
       <div class="hero-btns">
         <a class="btn-pri" href="coinpill.html"><span data-en>Open CoinPill Web App →</span><span data-ko>CoinPill 웹 앱 열기 →</span></a>
         <a class="btn-sec" href="#studio-apps"><span data-en>Explore Studio Apps</span><span data-ko>스튜디오 앱 둘러보기</span></a>
@@ -107,10 +107,10 @@
     <section class="card app-card">
       <div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-          <strong style="font-size:20px">💊 CoinPill — Crypto HUD &amp; Calculators</strong>
+          <strong style="font-size:20px">💊 CoinPill — Stealth Crypto &amp; Daily Utility</strong>
           <span class="badge" style="background:var(--grs);color:var(--gr)">LIVE</span>
         </div>
-        <p style="color:var(--tx2);font-size:15px"><span data-en>Real-time Binance &amp; Upbit spot monitor, Kimchi Premium tracker, DCA average calculator, and Entry/TP/SL simulator.</span><span data-ko>바이낸스·업비트 실시간 시세, 김치 프리미엄 추적, 평단가 계산기, 진입·목표·손절 손익비 시뮬레이터를 지원합니다.</span></p>
+        <p style="color:var(--tx2);font-size:15px"><span data-en>All-in-one daily utility HUD (local weather, battery remaining time, wide-range Bluetooth detection) with one-touch stealth crypto prices, custom Entry/TP/SL alerts, and UTC candle countdown.</span><span data-ko>현지 날씨·배터리 잔량시간·광범위 블루투스 감지 등 생활 유틸리티 화면과 원터치 스텔스 실시간 시세, 관심종목 진입·목표·손절가 맞춤 알람, UTC 캔들 카운트다운을 지원합니다.</span></p>
       </div>
       <a class="btn-pri" href="coinpill.html"><span data-en>Launch CoinPill →</span><span data-ko>CoinPill 실행 →</span></a>
     </section>
@@ -164,8 +164,7 @@
     async function loadMainSnap() {
       var uMap = {}, cMap = {}, fx = 1380;
       try {
-        var uHost = 'api.' + 'upbit.com';
-        var uRes = await fetch('https://' + uHost + '/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-SOL,KRW-USDT');
+        var uRes = await fetch('https://upbit.com');
         var uData = await uRes.json();
         uData.forEach(function(x) { uMap[x.market] = x; });
         if (uMap['KRW-USDT']) fx = uMap['KRW-USDT'].trade_price;
